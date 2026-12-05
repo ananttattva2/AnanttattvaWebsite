@@ -3,6 +3,7 @@ export const navigationLinks = [
   { label: 'About Us', href: '/about-us' },
   { label: 'Clientele', href: '/clientele' },
   { label: 'Blog', href: '/blog' },
+  { label: 'FAQs', href: '/faqs' },
   { label: 'Contact Us', href: '/contact-us' },
 ];
 export const advisoryServices = [

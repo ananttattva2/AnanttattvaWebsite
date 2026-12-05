@@ -5,7 +5,7 @@ import {advisoryServices,wasteServices} from '../navigation';
 import './site-footer.css';
 import {PhoneDigits} from './PhoneDigits';
 const email='info@ananttattva.com';
-const quickLinks=[['Home','/'],['About Us','/about-us'],['Services','/waste-management-compliance-advisory'],['Events','/events'],['News Articles','/news-articles'],['Clientele','/clientele'],['Careers','/careers'],['Blog','/blog'],['FAQs','https://ananttattva.com/faqs/'],['Contact Us','/contact-us']];
+const quickLinks=[['Home','/'],['About Us','/about-us'],['Services','/waste-management-compliance-advisory'],['Events','/events'],['News Articles','/news-articles'],['Clientele','/clientele'],['Careers','/careers'],['Blog','/blog'],['FAQs','/faqs'],['Contact Us','/contact-us']];
 const socials=[['LinkedIn','https://www.linkedin.com/company/anant-tattva-pvt-ltd/',Linkedin],['Whatsapp','https://wa.me/918169727341',MessageCircle],['Facebook','https://www.facebook.com/search/top/?q=Ananttattva',Facebook],['Instagram','https://www.instagram.com/explore/search/keyword/?q=Ananttattva',Instagram],['Youtube','https://www.youtube.com/results?search_query=Ananttattva',Youtube]];
 function FooterLink({children, ...props}) {
  return <a {...props} className="at-animated-link" aria-label={children}>

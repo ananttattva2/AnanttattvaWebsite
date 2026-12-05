@@ -8,7 +8,7 @@ import {blogPosts} from '../blog-content';
 import {careerRoles,companyEvents} from '../community-content';
 import './utility-pages.css';
 export const sitemapGroups=[
- {id:'website',title:'Explore Ananttattva',icon:Globe2,description:'Get to know us and find your next step.',links:[{label:'Home',href:'/'},{label:'About Us',href:'/about-us'},{label:'Clientele',href:'/clientele'},{label:'Contact Us',href:'/contact-us'},{label:'Frequently Asked Questions',href:'/#faq'}]},
+ {id:'website',title:'Explore Ananttattva',icon:Globe2,description:'Get to know us and find your next step.',links:[{label:'Home',href:'/'},{label:'About Us',href:'/about-us'},{label:'Clientele',href:'/clientele'},{label:'Contact Us',href:'/contact-us'},{label:'Frequently Asked Questions',href:'/faqs'}]},
  {id:'advisory',title:'Advisory services',icon:ShieldCheck,description:'Business-specific guidance and sustainability expertise.',links:advisoryServices},
  {id:'waste',title:'Waste management',icon:Globe2,description:'Explore the materials and activities relevant to your business.',links:wasteServices},
  {id:'resources',title:'Insights & opportunities',icon:FileText,description:'Ideas, published resources, events, and career opportunities.',links:[{label:'Blog',href:'/blog'},{label:'News Articles',href:'/news-articles'},{label:'Events',href:'/events'},{label:'Careers',href:'/careers'}]},
