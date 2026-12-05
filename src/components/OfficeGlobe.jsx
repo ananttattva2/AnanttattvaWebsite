@@ -27,7 +27,7 @@ function position(lat, lon, radius = 1) {
   return new THREE.Vector3(radius * Math.cos(a) * Math.sin(b), radius * Math.sin(a), radius * Math.cos(a) * Math.cos(b));
 }
 
-export default function OfficeGlobe({office, onSelect, assemblyAtDock = null, travelProgress}) {
+export default function OfficeGlobe({office, onSelect, assemblyAtDock = null, travelProgress, showOffices = true}) {
   const host = useRef(null), labels = useRef([]), controls = useRef({office, paused: false, reset: 0, assemblyAtDock});
   const [paused, setPaused] = useState(false), [unavailable, setUnavailable] = useState(false);
   useEffect(() => { controls.current.office = office; }, [office]);
@@ -134,17 +134,19 @@ export default function OfficeGlobe({office, onSelect, assemblyAtDock = null, tr
       const points = Array.from({length: 121}, (_, i) => position(i * 3 - 180, lon, .994));
       globe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), gridMaterial));
     }
-    const pins = locations.map(location => {
+    const pins = (showOffices ? locations : []).map(location => {
       const pin = new THREE.Mesh(new THREE.SphereGeometry(.019, 16, 12), new THREE.MeshBasicMaterial({color: '#123f31'}));
       pin.position.copy(position(location.lat, location.lon, 1.022));
       globe.add(pin);
       return pin;
     });
-    const start = position(locations[0].lat, locations[0].lon, 1.02);
-    const end = position(locations[1].lat, locations[1].lon, 1.02);
-    const middle = start.clone().add(end).normalize().multiplyScalar(1.16);
-    const connection = new THREE.QuadraticBezierCurve3(start, middle, end);
-    globe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(connection.getPoints(50)), new THREE.LineBasicMaterial({color: '#8cb952'})));
+    if (showOffices) {
+      const start = position(locations[0].lat, locations[0].lon, 1.02);
+      const end = position(locations[1].lat, locations[1].lon, 1.02);
+      const middle = start.clone().add(end).normalize().multiplyScalar(1.16);
+      const connection = new THREE.QuadraticBezierCurve3(start, middle, end);
+      globe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(connection.getPoints(50)), new THREE.LineBasicMaterial({color: '#8cb952'})));
+    }
     const revealMaterials = new Map();
     [globe, orbitSystem].forEach(group => group.traverse(object => {
       if (!object.material || object.material === dotsMaterial || object === atmosphere || revealMaterials.has(object.material)) return;
@@ -295,12 +297,15 @@ export default function OfficeGlobe({office, onSelect, assemblyAtDock = null, tr
       scene.traverse(object => { object.geometry?.dispose(); if (object.material) materials.add(object.material); });
       materials.forEach(material => material.dispose()); dotTexture.dispose(); renderer.dispose(); renderer.domElement.remove();
     };
-  }, []);
+  }, [showOffices]);
   return <div className="ct-globe-stage">
-    <div className="ct-globe-topline"><span><i/> OUR OFFICES</span><span>19° N · 72° E</span></div>
+    {showOffices && <div className="ct-globe-topline"><span><i/> OUR OFFICES</span><span>19° N · 72° E</span></div>}
     <div className="ct-globe-canvas" ref={host}>
-      {unavailable ? <div className="ct-globe-fallback"><span>◎</span><p>Connected by purpose.</p><small>Explore our two offices below.</small></div> : locations.map((location, index) => <button key={location.city} ref={element => { labels.current[index] = element; }} className={'ct-globe-marker ct-globe-marker-'+index+(office === index ? ' is-selected' : '')} onClick={() => onSelect(index)} aria-pressed={office === index}><span/>{location.city}</button>)}
+      {unavailable && (showOffices
+        ? <div className="ct-globe-fallback"><span>◎</span><p>Connected by purpose.</p><small>Explore our two offices below.</small></div>
+        : <img className="cr-globe-static" src="/assets/home-hero/earthrise.png" alt="Earth above a green landscape" />)}
+      {!unavailable && showOffices && locations.map((location, index) => <button key={location.city} ref={element => { labels.current[index] = element; }} className={'ct-globe-marker ct-globe-marker-'+index+(office === index ? ' is-selected' : '')} onClick={() => onSelect(index)} aria-pressed={office === index}><span/>{location.city}</button>)}
     </div>
-    <div className="ct-globe-tools"><span>Drag in any direction · Explore the Earth</span><div><button onClick={() => setPaused(value => !value)} aria-label={paused ? 'Resume globe rotation' : 'Pause globe rotation'}>{paused ? <Play size={15}/> : <Pause size={15}/>}</button><button onClick={() => { controls.current.reset++; }} aria-label="Focus selected office"><RotateCcw size={15}/></button></div></div>
+    {(showOffices || !unavailable) && <div className="ct-globe-tools"><span>Drag in any direction · Explore the Earth</span><div><button onClick={() => setPaused(value => !value)} aria-label={paused ? 'Resume globe rotation' : 'Pause globe rotation'}>{paused ? <Play size={15}/> : <Pause size={15}/>}</button>{showOffices && <button onClick={() => { controls.current.reset++; }} aria-label="Focus selected office"><RotateCcw size={15}/></button>}</div></div>}
   </div>;
 }

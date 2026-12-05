@@ -1,4 +1,4 @@
-const job=(title,location,department,slug)=>({title,location,department,type:'Full time',href:'https://ananttattva.com/career/'+slug+'/'});
+const job=(title,location,department,slug)=>({title,location,department,slug,type:'Full time',href:'https://ananttattva.com/career/'+slug+'/'});
 export const careerRoles=[
  job('MRF & Waste Supply Chain Coordinator','Mumbai','Operations','mrf-waste-supply-chain-coordinator'),
  job('Business Development Executive – C&D Waste & Sustainability','Mumbai','Business development','business-development-executive-cd-waste-sustainability'),
@@ -20,7 +20,7 @@ export const careerRoles=[
  job('Sustainability Auditor','Mumbai','Advisory','sustainability-auditor'),
  job('Business Development Executive','Mumbai','Business development','business-development-executive')
 ];
-export const filterRoles=(query='',department='All teams',location='All locations')=>careerRoles.filter(role=>[role.title,role.department,role.location].join(' ').toLowerCase().includes(query.trim().toLowerCase())&&(department==='All teams'||role.department===department)&&(location==='All locations'||role.location.includes(location)));
+export const filterRoles=(query='',department='All teams',location='All locations',source=careerRoles)=>source.filter(role=>[role.title,role.department,role.location].join(' ').toLowerCase().includes(query.trim().toLowerCase())&&(department==='All teams'||role.department===department)&&(location==='All locations'||role.location.includes(location)));
 const pdfRoot='https://ananttattva.com/wp-content/uploads/2025/08/';
 export const newsArticles=[
  {id:'packaging-information',title:'Plastic packaging information: CPCB notice',authority:'CPCB',date:'2025-04-28',displayDate:'28 Apr 2025',description:'Archived reference on information printed on plastic packaging.',image:'/assets/menu/rigid-packaging.png',href:pdfRoot+'cpcb-issues-notice-regarding-printing-of-information-on-plastic-packaging-as-per-plastic-waste-management-rules-2016-as-amended.pdf'},

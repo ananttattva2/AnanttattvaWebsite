@@ -1,0 +1,112 @@
+.bl-hero.bl-editorial-hero {
+  --hero-height: clamp(570px, 49vw, 790px);
+  min-height: var(--hero-height);
+  padding: clamp(119px, 10vw, 168px) 20px 0;
+  isolation: isolate;
+  background: #d9ecf5 url('/assets/blog-editorial/hero.webp') center center / cover no-repeat;
+}
+
+.bl-editorial-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #e9f5ff24, #e9f5ff55 26%, transparent 53%);
+}
+
+.bl-editorial-hero h1 {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
+  font-size: clamp(42px, 5.45vw, 91px);
+  line-height: 1.04;
+  letter-spacing: -.065em;
+  text-wrap: balance;
+}
+
+.bl-editorial-hero h1 > span {
+  margin-top: .1em;
+  background-image: linear-gradient(110deg, #842cbe, #510086);
+}
+
+.bl-editorial-hero h1 > span::after { content: none; }
+
+.bl-breeze {
+  position: absolute;
+  top: 58px;
+  right: -3%;
+  width: clamp(220px, 29vw, 540px);
+  height: auto;
+  transform-origin: 95% 8%;
+  animation: bl-breeze 5s ease-in-out both;
+  pointer-events: none;
+}
+
+@keyframes bl-breeze {
+  0%, 100% { transform: rotate(-2deg) skewX(-1deg); }
+  22% { transform: rotate(2deg) translateY(3px); }
+  46% { transform: rotate(.5deg) skewX(1.5deg); }
+  72% { transform: rotate(5deg) skewX(-2deg) translateY(5px); }
+  87% { transform: rotate(1deg); }
+}
+
+.bl-featured-section { padding-top: clamp(35px, 5vw, 75px); }
+.bl-editorial-feature {
+  grid-template-columns: 1.1fr 1fr;
+  background: #173c2b;
+  border: 0;
+  border-radius: 25px;
+  box-shadow: 0 18px 55px #173c2b20;
+}
+.bl-editorial-feature .bl-article-image { min-height: 400px; }
+.bl-editorial-feature .bl-article-image img { position: absolute; inset: 0; }
+.bl-editorial-feature > .bl-article-copy { padding: clamp(32px, 4vw, 64px); align-items: flex-start; }
+.bl-editorial-feature .bl-eyebrow { color: #c5e5ac; text-transform: uppercase; font-size: 10px; margin-bottom: 22px; }
+.bl-editorial-feature .bl-meta { font-size: 11px; }
+.bl-editorial-feature .bl-meta time { color: #d2e2d3; }
+.bl-editorial-feature .bl-meta > span { color: #e2f0db; background: #ffffff19; }
+.bl-editorial-feature h2 { color: #fff; font-size: clamp(28px, 3.3vw, 48px); line-height: 1.1; margin: 19px 0 14px; }
+.bl-editorial-feature .bl-article-copy > p { color: #d9e8db; font-size: 15px; }
+.bl-editorial-feature .bl-read { color: #173c2b; background: #d7eeac; border-radius: 999px; padding: 12px 16px; font-size: 13px; }
+.bl-editorial-feature:hover .bl-read { background: #ecffd5; }
+
+.bl-editorial-topics {
+  padding: clamp(45px, 6vw, 85px) 0;
+  background-color: #172822;
+  background-image:
+    linear-gradient(110deg, #101c17b8, #101c1726 70%),
+    url('/assets/blog-editorial/advisory-epr.webp');
+  background-position: center top;
+  background-size: cover;
+}
+.bl-editorial-topics .bl-topic-heading { margin-bottom: 28px; }
+.bl-editorial-topics .bl-topic-heading h2 { color: #fff; text-align: left; font-size: clamp(30px, 4vw, 50px); }
+.blog-page .bl-editorial-topics a:focus-visible { outline-color: #d7eeac; }
+.bl-editorial-topics .bl-topic-grid > a { padding: 0; overflow: hidden; transition: border-color .25s, box-shadow .25s; }
+.bl-editorial-topics .bl-topic-grid > a:hover { box-shadow: 0 14px 34px #173c2b16; }
+.bl-topic-media { aspect-ratio: 1.55; overflow: hidden; background: #d9e5d5; }
+.bl-topic-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
+.bl-topic-grid a:hover .bl-topic-media img { transform: scale(1.045); }
+.bl-topic-copy { display: flex; flex: 1; flex-direction: column; padding: clamp(18px, 2vw, 28px); }
+.bl-topic-copy h3 { color: #173c2b; font-size: clamp(19px, 2vw, 25px); line-height: 1.2; font-weight: 650; }
+.bl-topic-copy p { color: #50634d; font-size: 14px; }
+.bl-topic-copy .bl-topic-link { font-size: 13px; }
+
+@media (max-width: 760px) {
+  .bl-hero.bl-editorial-hero { --hero-height: 570px; padding-top: 145px; }
+  .bl-editorial-hero h1 { font-size: clamp(33px, 8.2vw, 62px); }
+  .bl-breeze { right: -54px; width: 215px; }
+  .bl-editorial-feature { grid-template-columns: 1fr; }
+  .bl-editorial-feature .bl-article-image { min-height: 0; height: auto; aspect-ratio: 1.5; }
+  .bl-editorial-topics {
+    background-position: 76% top;
+  }
+  .bl-editorial-topics .bl-topic-heading h2 { text-shadow: 0 2px 12px #101c17; }
+  .bl-topic-media { aspect-ratio: 1.75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-breeze { animation: none; }
+  .bl-topic-media img { transition: none; }
+  .bl-topic-grid a:hover .bl-topic-media img { transform: none; }
+}

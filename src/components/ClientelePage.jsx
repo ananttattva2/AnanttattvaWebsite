@@ -4,6 +4,7 @@ import {CountUp} from './CountUp';
 import {SiteHeader} from './SiteHeader';
 import {SiteFooter} from './SiteFooter';
 import {clientLogos} from '../client-logos';
+import {useSmoothPageScroll} from './useSmoothPageScroll';
 import './clientele-page.css';
 
 const names={1:'Panasonic',2:'Clear',3:'Vadilal',4:'Davat',5:'Euro',6:'Astral Pipes',7:'Shree Hari Namkeen',8:'Knack Packaging',9:'Ambar Protein Industries',10:'Ankur',11:'Samrat',12:'Dudhsagar',13:'Sarvottam Polymers',14:'Nexion',15:'LiuGong',16:'Mayur Wovens',17:'Pinnacle Industries',18:'Haitian International',19:'Deepak',20:'ADF Foods',21:'D’lite',22:'Insight',23:'Sabar Dairy',24:'Aquapharm',25:'Eris',26:'Otsuka',27:'Kamal Containers',28:'TT',29:'Pioneer Polymers',30:'20 Microns',31:'SD International',32:'Nouryon',33:'Fable',34:'Olam',35:'Triton',36:'TechNova',37:'Purity',38:'Amines & Plasticizers Limited',39:'ICM',40:'Euro Extrusions',41:'Sayaji',42:'Pinnacle',43:'Makino',44:'Mittal',45:'Vikram Plasticizers'};
@@ -11,6 +12,7 @@ const newerNames=['Vimal','Manika Plastech','Avgol','Asia Bulk Sacks','Big Bags 
 export const directoryClients=clientLogos.map(logo=>({...logo,name:logo.src.includes('nov-')?newerNames[logo.number-45]:names[logo.number]||logo.alt}));
 export const filterClients=query=>directoryClients.filter(client=>client.name.toLowerCase().includes(query.trim().toLowerCase()));
 export function ClientelePage({navigate,user,onAccount}){
+ useSmoothPageScroll();
  const [query,setQuery]=useState('');const root=useRef(null);const results=filterClients(query);
  useEffect(()=>{const previous=document.title;document.title='Our Clientele | Ananttattva';return()=>{document.title=previous}},[]);
  useEffect(()=>{const cards=root.current.querySelectorAll('.cp-logo-card');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}})},{threshold:.08});cards.forEach(card=>{card.classList.add('will-reveal');observer.observe(card)});return()=>observer.disconnect()},[query]);

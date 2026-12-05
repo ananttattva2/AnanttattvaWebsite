@@ -1,0 +1,147 @@
+.cm-career-hero.cr-hero {
+  padding-bottom: clamp(42px, 6vw, 85px);
+  background-color: #eef2df;
+  background-image:
+    linear-gradient(96deg, #fbfaf1f2 0%, #fbfaf1d9 36%, #fbfaf155 63%, #fbfaf10d 100%),
+    url('/assets/careers/green-hills.webp');
+  background-position: center;
+  background-size: cover;
+}
+
+.cr-hero .cm-career-hero-grid { gap: clamp(24px, 5vw, 72px); }
+.cr-hero .cm-eyebrow { color: #32563d; font-size: 11px; }
+.cr-hero-copy h1 { color: #152d21; font-size: clamp(40px, 4.5vw, 70px); text-wrap: balance; }
+.cr-hero-copy h1 > span { background-image: none; color: #365c3d; -webkit-text-fill-color: currentColor; }
+.cr-hero .cr-hero-copy p { color: #2e4838; font-size: clamp(15px, 1.4vw, 18px); }
+.cr-hero .cm-primary { color: #fff; background: #28563d; font-size: 13px; }
+.cr-hero .cm-primary:hover { background: #1d4731; }
+.cr-hero .cm-text-link { color: #234a33; font-size: 13px; }
+.cr-hero .cm-career-stats { flex-wrap: wrap; gap: 14px clamp(18px, 4vw, 42px); }
+.cr-hero .cm-career-stats b { color: #28563d; }
+.cr-hero .cm-career-stats > div > span { color: #2e4838; font-size: 12px; }
+
+.cr-globe { --cr-globe-height: clamp(310px, 34vw, 430px); min-width: 0; }
+.cr-globe .ct-globe-stage { border: 1px solid #ffffffa0; border-radius: 27px; }
+.cr-globe .ct-globe-canvas,
+.cr-globe-loading { height: var(--cr-globe-height); }
+.cr-globe-loading { border-radius: 27px; background: radial-gradient(circle, #edf7e8f2 0%, #eff8eea1 49%, #eff8ee28 80%); }
+.cr-globe-static { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cr-globe .ct-globe-tools > span { color: #446756; font-size: 12px; }
+
+.cr-life { padding-block: clamp(44px, 6vw, 85px); scroll-margin-top: 135px; }
+.cr-life .cm-section-heading { text-align: left; }
+.cr-life .cm-section-heading .cm-eyebrow { justify-content: flex-start; color: #3e684a; font-size: 11px; }
+.cr-life .cm-section-heading h2 { text-align: left; color: #19382a; font-size: clamp(28px, 4vw, 48px); }
+.cr-life .cm-section-heading h2 > span { color: #436a4c; }
+.cr-life .cm-values > article {
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #dee9db;
+  background: #f7faf5;
+  border-radius: 22px;
+  box-shadow: 0 9px 27px #173c2b0b;
+}
+.cr-value-image { aspect-ratio: 1.7; overflow: hidden; background: #dfeadd; }
+.cr-value-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; transform-origin: top center; transition: transform .5s ease; }
+.cr-life article:last-child img { object-position: center; transform-origin: center; }
+.cr-life article:hover img { transform: scale(1.035); }
+.cr-value-copy { padding: clamp(19px, 2.3vw, 30px); }
+.cr-life .cr-value-copy h3 { color: #19382a; font-size: clamp(18px, 2vw, 23px); font-weight: 650; }
+.cr-life .cr-value-copy p { color: #536858; font-size: 14px; line-height: 1.65; }
+
+.cm-jobs-section.cr-jobs {
+  background: radial-gradient(ellipse at 90% 0%, #efe9f6, transparent 55%), #f9f7f4;
+  border-block: 1px solid #eae4e9;
+  padding-block: clamp(42px, 6.5vw, 86px);
+}
+.cr-jobs .cm-directory-heading h2 { color: #19382a; font-size: clamp(29px, 4vw, 48px); text-wrap: balance; }
+.cr-jobs .cm-job-filters { padding: clamp(14px, 2.3vw, 24px); background: #fff; border: 1px solid #e6dfe9; border-radius: 19px; }
+.cr-jobs .cm-job-filters label { color: #4b6354; font-size: 12px; font-weight: 600; }
+.cr-jobs .cm-job-filters select,
+.cr-jobs .cm-search { border-color: #cbdcca; min-height: 45px; color: #325142; }
+.cr-jobs .cm-search input { color: #253f32; font-size: 13px; }
+.cr-jobs .cm-search input::placeholder { color: #536858; }
+.cr-jobs .cm-search:focus-within { border-color: #57826a; box-shadow: 0 0 0 3px #57826a24; }
+.cr-jobs .cm-result-count { color: #44604f; font-size: 13px; }
+.cr-jobs .cm-job-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 21px); }
+.cr-jobs .cm-job-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0;
+  border-color: #e6dfe9;
+  border-radius: 19px;
+  padding: clamp(19px, 2.5vw, 30px);
+}
+.cr-jobs .cm-job-card:hover { transform: translateY(-3px); border-color: #a2bc9c; box-shadow: 0 12px 25px #24443512; }
+.cr-jobs .cm-job-team { background: #eaf2e3; color: #3d6148; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 650; }
+.cr-jobs .cm-job-card h3 { color: #19382a; font-size: clamp(17px, 1.8vw, 23px); line-height: 1.25; font-weight: 620; margin: 13px 0 9px; }
+.cr-jobs .cm-job-meta { color: #516959; font-size: 12px; }
+.cr-jobs .cm-job-view { margin-top: auto; padding-top: 15px; gap: 8px; font-size: 13px; color: #2d5940; font-weight: 650; }
+.cr-jobs .cm-list-end p { color: #516959; }
+.cr-jobs .cm-secondary-button { color: #28583e; border-color: #a2bc9c; }
+
+.cr-job-open { text-align: left; }
+.cr-job-open::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.cr-job-open:focus-visible { outline: 2px solid #407251; outline-offset: 3px; border-radius: 3px; }
+
+html:has(.cr-role-dialog[open]) { overflow: hidden; }
+.cr-role-dialog {
+  --cr-modal-height: min(760px, calc(100dvh - 32px));
+  width: min(720px, calc(100% - 32px));
+  max-height: var(--cr-modal-height);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e8e0e9;
+  border-radius: clamp(16px, 3vw, 26px);
+  background: #fff;
+  color: #23372b;
+  box-shadow: 0 30px 100px #16271d55;
+}
+.cr-role-dialog::backdrop { background: #19232088; backdrop-filter: blur(4px); }
+.cr-role-panel { display: flex; flex-direction: column; max-height: calc(var(--cr-modal-height) - 2px); }
+.cr-role-header { position: relative; flex: 0 0 auto; padding: clamp(20px, 3.6vw, 34px); padding-right: 62px; background: linear-gradient(125deg, #eef5e9, #f4edf7); border-bottom: 1px solid #e1e9df; }
+.cr-role-header .cm-job-team { display: inline-block; padding: 6px 11px; border-radius: 999px; background: #fff; color: #355b42; font-size: 12px; font-weight: 650; }
+.community-page .cr-role-header h2 { margin: 10px 0 12px; color: #19382a; font-size: clamp(21px, 3.5vw, 35px); font-weight: 650; line-height: 1.15; overflow-wrap: anywhere; }
+.cr-role-header .cm-job-meta { color: #3c5b46; font-size: 13px; }
+.cr-role-close { position: absolute; top: 14px; right: 14px; display: grid; width: 40px; height: 40px; place-items: center; border-radius: 50%; background: #fff; color: #204633; }
+.cr-role-close:hover { background: #e0eddd; }
+.cr-role-content { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: clamp(20px, 3.6vw, 34px); font-size: 15px; line-height: 1.7; }
+.cr-role-content h3 { margin: 0 0 8px; color: #19382a; font-size: 19px; font-weight: 650; }
+.cr-role-content section { margin-top: 21px; }
+.cr-role-content ul { list-style: disc; padding-left: 20px; }
+.cr-role-content li + li { margin-top: 6px; }
+.cr-role-contact { display: inline-flex; align-items: center; gap: 9px; margin-top: 24px; color: #28563d; font-weight: 650; }
+.cr-role-contact:hover { text-decoration: underline; }
+.cr-role-dialog :is(button, a):focus-visible { outline: 2px solid #407251; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cr-role-dialog[open] { animation: cr-role-enter .25s ease-out both; }
+  @keyframes cr-role-enter {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (max-width: 760px) {
+  .cm-career-hero.cr-hero {
+    background-image:
+      linear-gradient(180deg, #fbfaf1f2 0%, #fbfaf1d9 45%, #fbfaf140 80%),
+      url('/assets/careers/green-hills.webp');
+  }
+  .cr-hero-copy h1 { font-size: clamp(35px, 8.5vw, 56px); }
+  .cr-globe { --cr-globe-height: clamp(245px, 68vw, 385px); }
+  .cr-life .cm-values { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 620px) {
+  .cr-jobs .cm-job-list { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-value-image img { transition: none; }
+  .cr-life article:hover img { transform: none; }
+}
