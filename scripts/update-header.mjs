@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+const path='src/main.jsx';let s=fs.readFileSync(path,'utf8');
+s=s.replace("import './style.css';", "import {SiteHeader} from './components/SiteHeader';\nimport './style.css';");
+s=s.replace('className="hostinger-logo" src="/assets/hostinger-logo.svg" alt="HOSTINGER"','className="anant-logo" src="/assets/ananttattva-logo.png" alt="Anant Tattva"');
+const start=s.indexOf("return <div ref={root}><div className={'site-header '");
+const end=s.indexOf('\n<main>',start);
+if(start<0||end<0)throw Error('Header replacement boundary not found');
+s=s.slice(0,start)+`return <div ref={root}><SiteHeader light={light} user={user} onAccount={()=>user?setModal('dashboard'):navigate('/login')}/>\n`+s.slice(end);
+fs.writeFileSync(path,s);
+const auth='src/components/AuthPage.jsx';s=fs.readFileSync(auth,'utf8').replace('src="/assets/hostinger-logo.svg" alt="HOSTINGER"','src="/assets/ananttattva-logo.png" alt="Anant Tattva"');fs.writeFileSync(auth,s);

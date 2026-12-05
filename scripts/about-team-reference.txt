@@ -1,0 +1,50 @@
+const teamData = [
+            {
+                name: "Mr. Anand Padhya",
+                title: "Founder & Director",
+                experience: "Financial Market Expert",
+                avatar: "https://ananttattva.com/wp-content/uploads/2025/11/1-removebg-preview.png",
+                about: "Visionary Investment Strategist, New Market Creation Specialist, Business Strategist, and Financial Markets Expert",
+                linkedin: " https://www.linkedin.com/in/anand-padhya-2b2997303/"
+            },
+            {
+                name: "Mr. Krunal Goda",
+                title: "Founder & Director",
+                experience: "Policy Advocacy Expert",
+                avatar: "https://ananttattva.com/wp-content/uploads/2025/11/2-removebg-preview.png",
+                about: "Policy Advocacy, Compliance, Risk Management & Government Advisory, Geopolitical Expert",
+                linkedin: "https://www.linkedin.com/in/krunalgoda/"
+            },
+            {
+                name: "Dr. Vijay G. Habbu",
+                title: "Director",
+                experience: "Polymer Expert",
+                avatar: "https://ananttattva.com/wp-content/uploads/2025/11/Dr.-Vijay-G.-Habbu-Director-Polymer-Expert-removebg-preview.png",
+                about: "Polymer Sustainability, Governance and Regulatory Affairs Expert",
+                linkedin: "https://www.linkedin.com/in/dr-vijay-g-habbu-6aaa935/"
+            },
+            {
+                name: "Mr. Jitendrasingh Thakur",
+                title: "Director",
+                experience: "C&D Sector Expert",
+                avatar: "https://ananttattva.com/wp-content/uploads/2025/11/JITENDRA-THAKUR-Director-CD-Sector-Expert-removebg-preview.jpg",
+                about: "Philanthropist, Construction and Education sector Leader",
+                linkedin: ""
+            },
+            {
+                name: "Mr. Sunil Kulshrestha",
+                title: "Director",
+                experience: "Pharma & Medical Sector Expert",
+                avatar: "https://ananttattva.com/wp-content/uploads/2025/11/Sunil-Kulshrestha-Director-Pharma-Medical-Sector-Expert-removebg-preview.png",
+                about: "Microbiology, Nutraceutical, Pharmaceutical, Medical devices & OTC Expert",
+                linkedin: "https://www.linkedin.com/in/sunilkulshrestha/"
+            },
+            {
+                name: "Dr. Ninad Gujarathi",
+                title: "Advisor",
+                experience: "Water Waste Management Expert",
+                avatar: "https://ananttattva.com/wp-content/uploads/2025/11/Ninad-Gujarathi-Director-Water-waste-management-expert-removebg-preview.png",
+                about: "Sustainability and Circular Economy in Wastewater Management & Microalgae Expert",
+                linkedin: "https://www.linkedin.com/in/ninadgujarathi/"
+            }
+        ];

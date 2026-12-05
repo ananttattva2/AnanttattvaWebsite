@@ -1,0 +1,20 @@
+import fs from 'node:fs';const p='src/components/ServiceHero.jsx';let s=fs.readFileSync(p,'utf8');s=s.replace("import './service-hero.css';","import {advisoryGalleries} from '../service-galleries';\nimport {AdvisoryVisual} from './AdvisoryVisual';\nimport './service-hero.css';");
+s=s.replace('export function ServiceHero(){\n const [selected,setSelected]=useState(0);',`export const serviceGalleries=[{heading:'WASTE IN FOCUS',kicker:'RESPONSIBLE RECOVERY STARTS HERE',linkLabel:'Explore this waste stream',slides:wasteSlides},...advisoryGalleries];
+export function ServiceHero({initialService=0}){
+ const [selected,setSelected]=useState(initialService);`);
+s=s.replace(' const waste=wasteSlides[slide];',` const gallery=serviceGalleries[selected];const slides=gallery.slides;
+ const waste=slides[slide];
+ const selectService=index=>{setSelected(index);setSlide(0);setHovered(null)};`);
+s=s.replaceAll('wasteSlides.length','slides.length').replace('[paused,slide]','[paused,slide,selected,slides.length]').replaceAll('wasteSlides.map','slides.map');
+s=s.replace('onClick={()=>setSelected(index)}','onClick={()=>selectService(index)}').replace('setSelected(next);document','selectService(next);document');
+s=s.replace('aria-label="Waste streams: hover or tap a white dot for details"','aria-label={service.tab+\': hover or tap a dot for details\'}');
+s=s.replace('className="waste-hotspot"','className={\'waste-hotspot \'+(slide===index?\'is-active\':\'\')} aria-current={slide===index?\'true\':undefined}');
+s=s.replace('<img src={item.image} alt={item.title+\' product illustration\'} width="320" height="360"/>','<AdvisoryVisual item={item}/>');
+s=s.replace('aria-label="Waste management gallery"','aria-label={service.tab+\' gallery\'}');
+s=s.replace('<span>WASTE IN FOCUS</span>','<span>{gallery.heading}</span>').replace(' / 05</span>'," / {String(slides.length).padStart(2,'0')}</span>");
+s=s.replace('<img src={item.image} alt={slide===index?item.title:\'\'} width="600" height="600"/>','<AdvisoryVisual item={item}/>');
+s=s.replace('className="waste-hotspot carousel-hotspot"','className="waste-hotspot carousel-hotspot is-active"');
+s=s.replace('RESPONSIBLE RECOVERY STARTS HERE</span>','{gallery.kicker}</span>').replace('>Explore this waste stream <ArrowUpRight','>{gallery.linkLabel} <ArrowUpRight');
+s=s.replace('aria-label="Previous waste image"','aria-label="Previous advisory image"').replace('aria-label="Next waste image"','aria-label="Next advisory image"');
+s=s.replace('className="waste-object-row"','className={\'waste-object-row \'+(selected!==0?\'advisory-object-row\':\'\')}');
+fs.writeFileSync(p,s);

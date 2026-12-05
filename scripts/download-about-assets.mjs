@@ -1,0 +1,6 @@
+import fs from 'node:fs/promises';
+const text=await fs.readFile('scripts/about-team-reference.txt','utf8');const members=[...text.matchAll(/\{\s*name:\s*"([^"]*)",\s*title:\s*"([^"]*)",\s*experience:\s*"([^"]*)",\s*avatar:\s*"([^"]*)",\s*about:\s*"([^"]*)",\s*linkedin:\s*"([^"]*)"\s*\}/g)].map((m,i)=>({name:m[1],role:m[2],specialty:m[3],sourceImage:m[4],bio:m[5],linkedin:m[6].trim(),image:'/assets/about/team-'+i+(m[4].endsWith('.jpg')?'.jpg':'.png')}));
+await fs.mkdir('public/assets/about',{recursive:true});
+await Promise.all(members.map(async m=>{const r=await fetch(m.sourceImage);if(!r.ok)throw Error('Could not download '+m.name);await fs.writeFile('public'+m.image,Buffer.from(await r.arrayBuffer()))}));
+for(const [name,url] of [['expertise.jpg','https://ananttattva.com/wp-content/uploads/banner-9-small.jpg'],['circular-economy.webp','https://ananttattva.com/wp-content/uploads/banner-6.webp']]){const r=await fetch(url);if(!r.ok)throw Error('Could not download '+name);await fs.writeFile('public/assets/about/'+name,Buffer.from(await r.arrayBuffer()))}
+await fs.writeFile('src/about-content.js','export const leadership = '+JSON.stringify(members.map(({sourceImage,...m})=>m),null,2)+';\n');console.log('Downloaded six leadership portraits and two source photos.');

@@ -1,0 +1,29 @@
+.ct-globe-stage{position:relative;background:#fff;border-radius:24px;color:#173c32;overflow:hidden;min-width:0;box-shadow:0 22px 75px #0002}
+.ct-globe-topline{position:absolute;top:22px;left:26px;right:26px;z-index:2;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.12em;color:#63867e;pointer-events:none}
+.ct-globe-topline i{display:inline-block;width:5px;height:5px;background:#7fa854;border-radius:50%;margin-right:7px}
+.ct-globe-canvas{height:450px;position:relative;background:radial-gradient(ellipse at center,#eaf5f2 0%,#fff 67%)}
+.ct-globe-canvas canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.ct-globe-canvas canvas:active{cursor:grabbing}
+.ct-globe-marker{position:absolute;z-index:2;border:1px solid #d3e3dd;border-radius:30px;background:#fff;color:#254a3c;padding:8px 12px;font:600 11px/1.2 inherit;font-size:11px;white-space:nowrap;box-shadow:0 4px 14px #133a3220;opacity:0;transition:background .25s,color .25s,opacity .25s}
+.ct-globe-marker-0{transform:translate(15px,8px)}
+.ct-globe-marker-1{transform:translate(calc(-100% - 15px),-100%)}
+.ct-globe-marker::before{content:'';position:absolute;top:50%;width:18px;height:1px;background:#608b7a}
+.ct-globe-marker-0::before{right:100%;transform:rotate(30deg)}
+.ct-globe-marker-1::before{left:100%;transform:rotate(30deg)}
+.ct-globe-marker.is-selected{background:#173f31;color:#fff;border-color:#173f31}
+.ct-globe-marker span{display:inline-block;background:#91ba6a;width:5px;height:5px;margin-right:6px;border-radius:50%}
+.ct-globe-tools{position:relative;display:flex;justify-content:space-between;align-items:center;padding:15px 24px;border-top:1px solid #e8eeeb;color:#6b8276;font-size:10px;gap:10px}
+.ct-globe-tools>div{display:flex;gap:6px}
+.ct-globe-tools button{display:grid;place-items:center;width:32px;height:32px;border:1px solid #dbe6df;border-radius:50%;background:#fff;color:#173f31}
+.ct-globe-tools button:hover{background:#eaf3e6}
+.ct-globe-fallback{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;color:#477d70}
+.ct-globe-fallback>span{font-size:160px;line-height:1}
+@media(max-width:600px){.ct-globe-canvas{height:360px}.ct-globe-topline{left:20px;right:20px}.ct-globe-tools{padding:12px 17px}}
+@media(prefers-reduced-motion:reduce){.ct-globe-marker{transition:none}}
+.ct-globe-marker{font-family:inherit;font-weight:600;line-height:1.2}
+.ct-offices-connected .ct-office-card:focus-visible,.ct-globe-stage button:focus-visible{outline:2px solid #a9cc80;outline-offset:4px}
+.ct-globe-canvas canvas{touch-action:none;position:relative;z-index:1;outline-offset:-5px}
+.ct-globe-canvas::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(circle 120px at var(--glow-x,50%) var(--glow-y,50%),#ffffffb8,transparent 75%);opacity:0;transition:opacity .5s ease;mix-blend-mode:screen}
+.ct-globe-canvas:hover::after,.ct-globe-canvas:focus-within::after{opacity:.7}
+.ct-globe-marker:hover,.ct-globe-marker:focus-visible{box-shadow:0 0 8px #fff,0 0 25px #ffffffd0,0 4px 14px #133a3230}
+@media(prefers-reduced-motion:reduce){.ct-globe-canvas::after{transition:none}}

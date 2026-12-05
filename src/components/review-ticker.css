@@ -1,0 +1,38 @@
+.advisory-ticker .header-review,
+.advisory-ticker .header-review-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.header-review-source {
+  padding: 2px 7px;
+  border-radius: 20px;
+  background: #ffffff30;
+  font-weight: 700;
+}
+
+.advisory-ticker .header-review:hover,
+.advisory-ticker .header-review-all:hover {
+  text-decoration: underline;
+}
+
+.advisory-ticker .header-review:focus-visible,
+.advisory-ticker .header-review-all:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .advisory-ticker > div {
+    animation: none;
+  }
+
+  .advisory-ticker {
+    overflow-x: auto;
+  }
+}

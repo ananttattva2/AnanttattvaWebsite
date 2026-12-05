@@ -1,0 +1,7 @@
+import fs from 'node:fs';const p='src/components/CoreServices.jsx';let s=fs.readFileSync(p,'utf8').replace("import React from 'react';","import React,{useEffect,useRef} from 'react';\nimport gsap from 'gsap';\nimport {ScrollTrigger} from 'gsap/ScrollTrigger';").replace('ArrowUpRight, Check, ShieldCheck, Recycle, Scale','ArrowUpRight, Check');s=s.replace('export function CoreServices(){return',`gsap.registerPlugin(ScrollTrigger);
+export function CoreServices(){
+const heading=useRef(null);const underline=useRef(null);
+useEffect(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const ctx=gsap.context(()=>{gsap.fromTo(underline.current,{strokeDashoffset:1},{strokeDashoffset:0,duration:1.4,ease:'power2.inOut',scrollTrigger:{trigger:heading.current,start:'top 88%',toggleActions:'play none none reverse'}})},heading);return()=>ctx.revert()},[]);
+return`);
+s=s.replace('<div className="core-services-eyebrow">Our Core Services</div>','').replace('<h2>Innovating for a<br/>cleaner future</h2>','<h2 ref={heading}>Innovating for a<br/>cleaner <span className="future-accent">future<svg viewBox="0 0 200 28" fill="none" aria-hidden="true" focusable="false"><path ref={underline} pathLength="1" d="M5 20C48 4 132 2 193 14" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/></svg></span></h2>');
+s=s.replace('<div className="benefit-row"><span><Scale/>Policy expertise</span><span><ShieldCheck/>Compliance focus</span><span><Recycle/>Sustainable solutions</span></div>','');fs.writeFileSync(p,s);

@@ -1,0 +1,2 @@
+import fs from 'node:fs';
+for(const name of ['plastic','ewaste','battery','tyres','drum']){for(const folder of ['public','dist']){const path=folder+'/assets/waste/'+name+'.png';if(!fs.existsSync(path))throw Error('Missing '+path);const bytes=fs.readFileSync(path);if(bytes[25]!==6)throw Error('Expected transparent RGBA PNG: '+name)}}console.log('All five generated transparent PNGs exist in source and production output.');

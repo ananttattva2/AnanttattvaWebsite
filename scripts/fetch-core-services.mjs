@@ -1,0 +1,1 @@
+import fs from 'node:fs/promises';const html=await(await fetch('https://ananttattva.com/')).text();await fs.writeFile('scripts/home-reference.html',html);for(const m of html.matchAll(/<img\b[^>]*>/gi)){const t=m[0];console.log(JSON.stringify({src:t.match(/\bsrc=["']([^"']+)/)?.[1],alt:t.match(/\balt=["']([^"']*)/)?.[1]}))}

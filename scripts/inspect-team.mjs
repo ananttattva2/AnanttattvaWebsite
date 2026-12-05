@@ -1,0 +1,1 @@
+import fs from 'node:fs';const html=fs.readFileSync('scripts/about-reference.html','utf8');const start=html.indexOf('const teamData =');const end=html.indexOf('];',start)+2;fs.writeFileSync('scripts/about-team-reference.txt',html.slice(start,end));console.log(html.slice(start,end));

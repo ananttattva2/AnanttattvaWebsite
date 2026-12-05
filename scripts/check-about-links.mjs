@@ -1,0 +1,1 @@
+import fs from 'node:fs';const html=fs.readFileSync('scripts/about-reference.html','utf8');for(const match of html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)){const text=match[2].replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();if(['Events','News Articles','Careers','FAQs'].includes(text))console.log(text,match[1]);}

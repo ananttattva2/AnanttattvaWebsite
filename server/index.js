@@ -1,0 +1,37 @@
+import 'dotenv/config';
+import express from 'express';
+import mongoose from 'mongoose';
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import cookieParser from 'cookie-parser';
+import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
+import { randomBytes } from 'node:crypto';
+import path from 'node:path';
+const app = express();
+const secret = process.env.JWT_SECRET || randomBytes(48).toString('hex');
+app.use(helmet({contentSecurityPolicy:false}));
+app.use(express.json({limit:'20kb'}));
+app.use(cookieParser());
+app.use('/api',rateLimit({windowMs:15*60*1000,limit:150}));
+const userSchema = new mongoose.Schema({name:String,email:{type:String,unique:true},password:String},{timestamps:true});
+const User = mongoose.model('User',userSchema);
+const Store = mongoose.model('Store',new mongoose.Schema({owner:{type:mongoose.Schema.Types.ObjectId,ref:'User'},name:String,category:String,plan:String},{timestamps:true}));
+const clean = u => ({id:u._id,name:u.name,email:u.email});
+const session = (res,u) => res.cookie('session',jwt.sign({id:u._id},secret,{expiresIn:'7d'}),{httpOnly:true,sameSite:'strict',secure:process.env.NODE_ENV==='production',maxAge:604800000});
+const auth = (req,res,next) => {try {req.user=jwt.verify(req.cookies.session,secret);next();}catch {res.status(401).json({error:'Please log in to continue.'});}};
+app.get('/api/health',(_req,res)=>res.json({status:'ok',database:mongoose.connection.readyState===1?'connected':'unavailable'}));
+app.use('/api',(_req,res,next)=>mongoose.connection.readyState===1?next():res.status(503).json({error:'Database is unavailable. Please try again shortly.'}));
+app.post('/api/auth/register',rateLimit({windowMs:900000,limit:15}),async(req,res,next)=>{try {const {name,email,password}=req.body;if(typeof name!=='string'||!name.trim()||typeof email!=='string'||!/^\S+@\S+\.\S+$/.test(email)||typeof password!=='string'||password.length<8||password.length>128)return res.status(400).json({error:'Enter your name, a valid email and a password of 8–128 characters.'});const u=await User.create({name:name.trim().slice(0,80),email:email.toLowerCase().trim(),password:await bcrypt.hash(password,12)});session(res,u);res.status(201).json(clean(u));}catch(e){if(e.code===11000)return res.status(409).json({error:'This email is already registered. Please log in.'});next(e);}});
+app.post('/api/auth/login',rateLimit({windowMs:900000,limit:20}),async(req,res,next)=>{try {const {email,password}=req.body;if(typeof email!=='string'||typeof password!=='string')return res.status(400).json({error:'Enter your email and password.'});const u=await User.findOne({email:email.toLowerCase().trim()});if(!u||!await bcrypt.compare(password,u.password))return res.status(401).json({error:'Email or password is incorrect.'});session(res,u);res.json(clean(u));}catch(e){next(e);}});
+app.get('/api/auth/me',auth,async(req,res,next)=>{try {const u=await User.findById(req.user.id);if(!u)return res.status(401).json({error:'Account not found.'});res.json(clean(u));}catch(e){next(e);}});
+app.post('/api/auth/logout',(_req,res)=>res.clearCookie('session').json({ok:true}));
+app.get('/api/stores',auth,async(req,res,next)=>{try{res.json(await Store.find({owner:req.user.id}).sort({createdAt:-1}));}catch(e){next(e);}});
+app.post('/api/stores',auth,async(req,res,next)=>{try{const {name,category,plan}=req.body;if(typeof name!=='string'||!name.trim()||!['Physical products','Digital products','Services','Print on demand','Subscriptions'].includes(category)||!['Ecommerce Growth','Unlimited','Cloud Startup','Launch','Grow','Scale'].includes(plan))return res.status(400).json({error:'Please enter a store name, category and valid plan.'});res.status(201).json(await Store.create({owner:req.user.id,name:name.trim().slice(0,80),category,plan}));}catch(e){next(e);}});
+app.use(express.static(path.resolve('dist')));
+app.get('/{*path}',(_req,res)=>res.sendFile(path.resolve('dist/index.html')));
+app.use((err,req,res,_next)=>{console.error(err.name);res.status(500).json({error:'Something went wrong. Please try again.'});});
+app.listen(process.env.PORT||4000,()=>console.log('Ananttattva API listening on port '+(process.env.PORT||4000)));
+if(process.env.MONGODB_URI)mongoose.connect(process.env.MONGODB_URI,{dbName:process.env.MONGODB_DB||'ananttattva',serverSelectionTimeoutMS:10000}).then(()=>console.log('MongoDB connected')).catch(e=>console.error('MongoDB connection failed: '+e.name));
+
+

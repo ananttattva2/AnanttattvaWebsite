@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+*.log
+
+.preview-browser*/
+scripts/edge-render.html
+scripts/edge-render.log

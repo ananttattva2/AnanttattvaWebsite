@@ -1,0 +1,20 @@
+import fs from 'node:fs';
+let file='src/navigation.js';let s=fs.readFileSync(file,'utf8').replace("{ label: 'Home', href: 'https://ananttattva.com/' }","{ label: 'Home', href: '/' }").replace("{ label: 'About Us', href: 'https://ananttattva.com/about-us/' }","{ label: 'About Us', href: '/about-us' }");fs.writeFileSync(file,s);
+file='src/components/SiteHeader.jsx';s=fs.readFileSync(file,'utf8').replace('SiteHeader({ light, user, onAccount })','SiteHeader({ light, user, onAccount, onNavigate, currentPath = "/" })');
+s=s.replace('  const renderLink = link => <a key={link.label} href={link.href}>{link.label}</a>;',`  const followLocal = event => {
+    if (!onNavigate || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    setMobileOpen(false);
+    setServicesOpen(false);
+    setLanguageOpen(false);
+    onNavigate(event.currentTarget.getAttribute('href'));
+  };
+  const renderLink = link => <a key={link.label} href={link.href} onClick={link.href.startsWith('/') ? followLocal : undefined} aria-current={link.href === currentPath ? 'page' : undefined}>{link.label}</a>;`);
+s=s.replace('className="anant-brand" href="https://ananttattva.com/"','className="anant-brand" href="/" onClick={followLocal}');
+s=s.replace('className="agent-button" href="#ai"','className="agent-button" href={currentPath === "/" ? "#ai" : "/#ai"}');fs.writeFileSync(file,s);
+file='src/main.jsx';s=fs.readFileSync(file,'utf8').replace("import {SiteHeader} from './components/SiteHeader';","import {SiteHeader} from './components/SiteHeader';\nimport {AboutPage} from './components/AboutPage';");
+const marker='return <div ref={root}><SiteHeader light={light} user={user} onAccount={()=>user?setModal(\'dashboard\'):navigate(\'/login\')}/>';
+if(!s.includes(marker))throw Error('App routing marker not found');
+s=s.replace(marker,`if(/^\\/(?:about-us|abou-us)\\/?$/.test(route))return <AboutPage navigate={navigate} user={user} onAccount={()=>{if(user){navigate('/');setModal('dashboard')}else navigate('/login')}}/>;
+return <div ref={root}><SiteHeader light={light} user={user} onAccount={()=>user?setModal('dashboard'):navigate('/login')} onNavigate={navigate} currentPath="/"/>`);
+fs.writeFileSync(file,s);
